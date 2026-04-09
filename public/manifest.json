@@ -1,0 +1,17 @@
+{
+  "name": "FocusForge",
+  "short_name": "Focus",
+  "description": "Distraction-free dark mode productivity dashboard.",
+  "start_url": "/focus",
+  "display": "standalone",
+  "background_color": "#0a0a0f",
+  "theme_color": "#0a0a0f",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
