@@ -63,6 +63,11 @@ export const useRewardStore = create<RewardState>()(
               totalSeconds: reward.durationMins * 60
             }
           });
+          
+          import('@/app/actions/rewards').then((m) => {
+            m.serverUnlockReward(reward.id, reward.name, reward.durationMins, reward.costPts);
+          });
+          
           return true;
         }
         return false;

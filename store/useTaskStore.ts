@@ -35,17 +35,23 @@ export const useTaskStore = create<TaskState>()(
           createdAt: Date.now(),
         };
         set({ tasks: [newTask, ...get().tasks] });
+        // Async background sync
+        import('@/app/actions/tasks').then((m) => {
+          m.serverAddTask(newTask.id, newTask.title, newTask.difficulty, newTask.createdAt);
+        });
       },
       editTask: (id, updates) => set((state) => ({
         tasks: state.tasks.map(t => t.id === id ? { ...t, ...updates } : t)
       })),
-      deleteTask: (id) => set((state) => ({
-        tasks: state.tasks.filter(t => t.id !== id)
-      })),
+      deleteTask: (id) => {
+        set((state) => ({ tasks: state.tasks.filter(t => t.id !== id) }));
+        import('@/app/actions/tasks').then((m) => m.serverDeleteTask(id));
+      },
       completeTask: (id) => {
         set((state) => ({
           tasks: state.tasks.map(t => t.id === id ? { ...t, completed: true } : t)
         }));
+        import('@/app/actions/tasks').then((m) => m.serverCompleteTask(id));
       }
     }),
     { name: 'focus-forge-tasks' }

@@ -48,6 +48,11 @@ export const useStatsStore = create<StatsState>()(
           lastActiveDate: today,
           streak: newStreak
         });
+
+        // Fire and forget server action to securely log into DB
+        import('@/app/actions/stats').then((m) => {
+          m.serverUpdateStats(mins, 0, today, newStreak);
+        });
       },
 
       incrementTasks: () => set((state) => ({ totalTasks: state.totalTasks + 1 }))
